@@ -1,5 +1,8 @@
 # rxvoice
 
+[![CI](https://github.com/CHATDOO/rxvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/CHATDOO/rxvoice/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
+
 Real-time microphone DSP core for Windows, built to replace NVIDIA Broadcast and SteelSeries Sonar processing on the Logitech PRO X microphone. It is wrapped in a Windows Audio Processing Object (APO, see [`apo/`](apo/)) and driven from [SonarGG](https://github.com/CHATDOO/SonarGG).
 
 [🇫🇷 Lire en Français](README.fr.md)

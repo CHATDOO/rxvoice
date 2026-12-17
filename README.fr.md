@@ -1,5 +1,8 @@
 # rxvoice
 
+[![CI](https://github.com/CHATDOO/rxvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/CHATDOO/rxvoice/actions/workflows/ci.yml)
+[![Licence : MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
+
 Cœur de traitement micro temps réel pour Windows, destiné à remplacer NVIDIA Broadcast et SteelSeries Sonar sur le micro du Logitech PRO X. Il est enveloppé dans un APO Windows (voir [`apo/`](apo/)) et piloté depuis [SonarGG](https://github.com/CHATDOO/SonarGG).
 
 [🇬🇧 Read in English](README.md)
