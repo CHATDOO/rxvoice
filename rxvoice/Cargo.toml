@@ -1,0 +1,27 @@
+﻿[package]
+name = "rxvoice"
+version = "0.1.0"
+edition = "2021"
+description = "Real-time voice processing core: DeepFilterNet3 noise suppression + pro voice chain, C ABI"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "rxvoice"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[features]
+default = []
+# Use the DeepFilterNet3 low-latency model (no lookahead, ~20 ms less latency, more CPU)
+low-latency = ["deep_filter/default-model-ll"]
+# Use mimalloc as the global allocator of the DLL/static lib. The tract
+# inference performs ~2000 small allocations per 10 ms hop; mimalloc makes
+# them ~15-20 % cheaper and lock-free per thread. Recommended for the APO build.
+mimalloc = ["dep:mimalloc"]
+
+[dependencies]
+deep_filter = { path = "../third_party/DeepFilterNet/libDF", default-features = false, features = ["tract", "default-model"] }
+ndarray = "0.16"
+anyhow = "1"
+mimalloc = { version = "0.1", default-features = false, optional = true }
+

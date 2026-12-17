@@ -1,0 +1,9 @@
+LIBRARY rxvoice_apo
+EXPORTS
+    DllGetClassObject   PRIVATE
+    DllCanUnloadNow     PRIVATE
+    rxapo_reg_properties
+    rxv_param_count
+    rxv_param_name
+    rxv_param_range
+    rxv_version

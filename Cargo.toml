@@ -1,0 +1,19 @@
+﻿[workspace]
+resolver = "2"
+members = ["rxvoice", "rxvoice-cli", "third_party/DeepFilterNet/libDF"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+panic = "unwind" # the C ABI catches panics at the boundary
+
+[profile.dev]
+opt-level = 1
+
+# tract is unusably slow without optimisation, even in debug builds
+[profile.dev.package."*"]
+opt-level = 3
+
+

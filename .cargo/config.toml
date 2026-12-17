@@ -1,0 +1,4 @@
+﻿# Static CRT: the DLL must load inside audiodg.exe without depending on the
+# VC++ redistributable (VCRUNTIME140.dll).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

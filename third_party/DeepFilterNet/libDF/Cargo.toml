@@ -1,0 +1,67 @@
+﻿# Vendored copy of Rikorose/DeepFilterNet libDF (see ../UPSTREAM_COMMIT.txt).
+# Trimmed manifest: only the real-time inference parts (tract backend) are kept;
+# dataset / training / python / wasm features were removed so no hdf5 or extra
+# git dependencies are pulled. Source files are unmodified upstream code.
+[package]
+name = "deep_filter"
+version = "0.5.7-pre"
+authors = ["Hendrik Schroeter"]
+edition = "2021"
+description = "Noise supression using deep filtering"
+repository = "https://github.com/Rikorose/DeepFilterNet"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "df"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[features]
+default = []
+transforms = ["dep:thiserror", "dep:ndarray", "dep:rubato"]
+timings = []
+logging = ["dep:log", "dep:crossbeam-channel"]
+wav-utils = ["dep:ndarray", "dep:hound"]
+tract = [
+  "transforms",
+  "logging",
+  "dep:tract-core",
+  "dep:tract-onnx",
+  "dep:tract-pulse",
+  "dep:tract-hir",
+  "dep:rust-ini",
+  "dep:ndarray",
+  "dep:anyhow",
+  "dep:flate2",
+  "dep:tar",
+]
+default-model = []
+default-model-ll = []
+
+[dependencies]
+rustfft = "^6.1.0"
+realfft = "^3.1.0"
+itertools = "0.12"
+num-complex = { version = "^0.4" }
+log = { version = "0.4", features = ["std"], optional = true }
+rubato = { version = "0.14", optional = true }
+thiserror = { version = "1.0", optional = true }
+anyhow = { version = "1.0", optional = true }
+hound = { version = "3.4", optional = true }
+ndarray = { version = "0.16", optional = true }
+crossbeam-channel = { version = "^0.5", optional = true }
+rust-ini = { version = "^0.21", optional = true }
+tract-core = { version = "^0.21.4", optional = true }
+tract-onnx = { version = "^0.21.4", optional = true }
+tract-pulse = { version = "^0.21.4", optional = true }
+tract-hir = { version = "^0.21.4", optional = true }
+flate2 = { version = "1.0.24", optional = true }
+tar = { version = "0.4.38", optional = true }
+
+
+[lints.rust]
+unexpected_cfgs = "allow"
+mismatched_lifetime_syntaxes = "allow"
+
+deprecated = "allow"

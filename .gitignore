@@ -1,0 +1,23 @@
+# Rust build output
+/target/
+**/*.rs.bk
+
+# Generated audio / local test data (not redistributed)
+/testdata/
+*.wav
+
+# MSVC APO build artifacts
+apo/bin/
+apo/obj/
+apo/tests/out/
+
+# Native / debug artifacts
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# IDEs
+.vs/
+.vscode/
+.idea/

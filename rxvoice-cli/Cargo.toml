@@ -1,0 +1,19 @@
+[package]
+name = "rxvoice-cli"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "rxvoice-cli"
+path = "src/main.rs"
+
+[dependencies]
+rxvoice = { path = "../rxvoice" }
+hound = "3.5"
+cpal = "0.15"
+anyhow = "1"
+mimalloc = { version = "0.1", default-features = false, optional = true }
+
+[features]
+default = ["mimalloc"]
